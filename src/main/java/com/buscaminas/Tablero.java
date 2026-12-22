@@ -67,9 +67,11 @@ public class Tablero {
             }
         }
     }
-    /*
+
     public int revelar(int fila, int columna)
     {
+        visible[fila][columna] = true;
 
-    }*/
+        return tablero[fila][columna];
+    }      
 }
