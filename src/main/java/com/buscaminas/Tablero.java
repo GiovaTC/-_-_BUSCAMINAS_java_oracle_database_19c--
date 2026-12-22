@@ -34,8 +34,42 @@ public class Tablero {
                 minas++;
             }
         }
-    }   
+    }
 
     private void calcularNumeros() {
+
+        for (int f = 0; f < TAMANO; f++)
+        {
+            for (int c = 0; c < TAMANO; c++)
+            {
+                if (tablero[f][c] == -1)
+                {
+                    continue;
+                }
+
+                int contador = 0;
+                for (int i = -1; i <= 1; i++)
+                {
+                    for (int j = -1; j <= 1; j++)
+                    {
+                        int nf = f + i;
+                        int nc = c + j;
+
+                        if (nf >= 0 && nf < TAMANO &&
+                            nc >= 0 && nc < TAMANO &&
+                            tablero[nf][nc] == -1)
+                            {
+                                contador++;
+                            }
+                    }
+                }
+                tablero[f][c] = contador++;
+            }
+        }
     }
+    /*
+    public int revelar(int fila, int columna)
+    {
+
+    }*/
 }
